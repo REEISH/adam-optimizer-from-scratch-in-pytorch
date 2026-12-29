@@ -1,0 +1,31 @@
+"""
+Adam Optimizer from Scratch in PyTorch
+
+Assembled from your step-by-step solutions.
+"""
+
+import numpy as np
+
+# Step 1 - moment_estimates
+import torch
+
+
+def moment_estimates(grads, beta1=0.9, beta2=0.999):
+    """Moving averages of the gradient (m) and squared gradient (v), and their bias-corrected versions, at every timestep."""
+    T = grads.shape[0]
+    m_all = torch.zeros_like(grads)
+    v_all = torch.zeros_like(grads)
+    m_hat_all = torch.zeros_like(grads)
+    v_hat_all = torch.zeros_like(grads)
+    m = torch.zeros_like(grads[0])
+    v = torch.zeros_like(grads[0])
+    for i in range(T):
+        t = i + 1
+        m = beta1 * m + (1 - beta1) * grads[i]
+        v = beta2 * v + (1 - beta2) * (grads[i] ** 2)
+        m_all[i] = m
+        v_all[i] = v
+        m_hat_all[i] = m / (1 - beta1 ** t)
+        v_hat_all[i] = v / (1 - beta2 ** t)
+    return m_all, v_all, m_hat_all, v_hat_all
+
